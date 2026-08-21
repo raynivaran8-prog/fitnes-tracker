@@ -1,0 +1,6 @@
+{
+  "name": "PulseFit - Workout & Fitness Tracker",
+  "description": "Comprehensive workout planner, exercise & rest timers, guided exercise demonstrations, progress tracking, streaks, and AI fitness coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
