@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { 
   UserProfile, WorkoutPlan, WorkoutLogItem, PersonalRecord, 
   Badge, ActiveWorkoutState, Exercise 
@@ -229,15 +230,18 @@ export default function App() {
   // If in live active workout session, render full screen player
   if (activeSession) {
     return (
-      <ActiveWorkoutPlayer
-        session={activeSession}
-        onUpdateSession={setActiveSession}
-        onFinishWorkout={handleFinishWorkout}
-        onCancelWorkout={handleCancelWorkout}
-        soundEnabled={soundEnabled}
-        onToggleSound={handleToggleSound}
-        personalRecords={personalRecords}
-      />
+      <>
+        <ActiveWorkoutPlayer
+          session={activeSession}
+          onUpdateSession={setActiveSession}
+          onFinishWorkout={handleFinishWorkout}
+          onCancelWorkout={handleCancelWorkout}
+          soundEnabled={soundEnabled}
+          onToggleSound={handleToggleSound}
+          personalRecords={personalRecords}
+        />
+        <Analytics />
+      </>
     );
   }
 
@@ -313,6 +317,9 @@ export default function App() {
           onResetData={handleResetData}
         />
       )}
+      
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
